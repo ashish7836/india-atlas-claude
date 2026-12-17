@@ -43,3 +43,14 @@ Build me a single-page, premium, glassmorphic web app called **"India Builds: In
 ## Quality bar
 - Validate coordinates and duplicate names, syntax-check the script, test desktop, mid-width and mobile in both themes with screenshots, and fix layout bugs before publishing.
 - Finish with a short summary, caveats, and a list of sources.
+
+
+---
+
+## Additions made after this prompt was written
+
+- **Detail drawer:** clicking any card, row, tile or KPI in the dashboard opens details inside the dashboard. Only the "Show on map" buttons switch to the map view.
+- **Government labs and agencies** (DRDO, ISRO, CSIR, DST, ICAR, ICMR, DBT, C-DOT) and **Global offers and co-development** (France, US, EU, UK, Japan, Russia and others) as two sectors.
+- **Extra sectors:** telecom and 6G, next-gen tech, robotics, advanced materials, cybersecurity, geospatial, AR/VR, health-tech, climate tech, agri-tech, fintech, logistics and skills.
+- **Startups:** about 185 Indian startups across all fields, plus a **Global startups** dashboard section (59 companies, tag `gsu`).
+- **Update button:** opens a copy-ready prompt that asks Claude to re-research and republish the data.

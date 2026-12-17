@@ -9,7 +9,7 @@ R('matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"','matchMedia
 R('width:372px;display:flex','width:400px;display:flex')
 R('.hint{position:fixed;z-index:600;left:396px;','.hint{position:fixed;z-index:600;left:424px;')
 R('.panel.hide~.hint{left:14px}','')
-R('</style>',open('dash.css').read()+open('dash2.css').read()+'</style>')
+R('</style>',open('dash.css').read()+open('dash2.css').read()+open('dash3.css').read()+'</style>')
 # top bar
 R('<div class="glass tools">','<div class="glass vsw" role="tablist" aria-label="View"><button id="vDash" class="on" role="tab"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg><span>Dashboard</span></button><button id="vMap" role="tab"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg><span>Map</span></button></div>\n  <div class="glass tools">')
 for i in ['bLines','bDens','bPanel','bHome']:
@@ -90,6 +90,7 @@ R('!inq&&sel&&','!inq&&view==="map"&&sel&&',2)
 R('setTheme(theme);render();\n{const id=location.hash.slice(1);if(byId[id])setTimeout(()=>select(id),350)}',
   open('dash.js').read()+'\nsetTheme(theme);render();buildDash();\n{const id=location.hash.slice(1);if(byId[id]){setView("map");setTimeout(()=>select(id),350)}}')
 R(',oct:\'<polygon',',pill:\'<rect x="1.5" y="6" width="31" height="22" rx="11"/>\',oct:\'<polygon')
+R('function pick(i){const a=sugList[i];if(!a)return;setView("map");','function pick(i){const a=sugList[i];if(!a)return;if(view==="dash"&&a.k!=="place"){$("q").value="";on.q="";closeSug();$("q").blur();if(a.k==="state")openList({state:a.i});else if(a.k==="sector")openList({cats:[a.key]});else openItem(a.id);return}setView("map");')
 open('template4.html','w').write(t)
 d="\n".join(open(f).read() for f in ['data.js','data2.js','data3.js','data4.js','data5.js','data6.js','data7.js','data8.js','data9.js','data10.js'])
 t=t.replace('/*GEO*/',open('india.json').read()).replace('/*DATA*/',d)
